@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zoroarkards - Pokémon TCG Store</title>
+    <style>
+        :root {
+            --zoroark-red: #e63946;
+            --zoroark-purple: #6f2dbd;
+            --bg-dark: #0b0c10;
+            --bg-card: #1f2833;
+            --text-main: #c5c6c7;
+            --pre-order-gold: #ffb703;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth; /* Hace que el baje suave al hacer clic en Contacto */
+        }
+
+        header {
+            background-color: #000000;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--zoroark-red);
+            box-shadow: 0 4px 20px rgba(230, 57, 70, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--zoroark-red);
+            text-shadow: 0 0 10px rgba(230, 57, 70, 0.6);
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin-left: 1.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover { color: var(--zoroark-red); }
+
+        .hero {
+            text-align: center;
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, rgba(11, 12, 16, 0.95), rgba(11, 12, 16, 0.8)), 
+                        url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?ixlib=rb-4.0.3') center/cover;
+            border-bottom: 1px solid #1f2833;
+        }
+
+        .hero h1 { font-size: 3.5rem; margin-bottom: 1rem; color: #ffffff; }
+        .hero h1 span { color: var(--zoroark-red); }
+        .hero p { font-size: 1.2rem; color: #959da5; max-width: 600px; margin: 0 auto 2.5rem auto; }
+
+        /* Filtros por Categorías */
+        .categories-nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            background-color: #151a22;
+            color: white;
+            border: 1px solid #2d3748;
+            padding: 0.6rem 1.2rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .category-btn.active, .category-btn:hover {
+            background-color: var(--zoroark-red);
+            border-color: var(--zoroark-red);
+            box-shadow: 0 0 10px rgba(230, 57, 70, 0.4);
+        }
+
+        /* Contenedor de Catálogo */
+        .catalog {
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Tarjeta de Producto */
+        .product-box {
+            background: linear-gradient(145deg, #1f2833, #151a22);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid #2d3748;
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-box:hover {
+            transform: translateY(-8px);
+            border-color: var(--zoroark-purple);
+            box-shadow: 0 12px 25px rgba(111, 45, 189, 0.2);
+        }
+
+        .product-box img {
+            width: 100%;
+            height: 240px;
+            object-fit: contain;
+            border-radius: 6px;
+            margin-bottom: 1.2rem;
+        }
+
+        .product-info h3 {
+            margin: 0 0 0.8rem 0;
+            font-size: 1rem;
+            color: #ffffff;
+            line-height: 1.4;
+            min-height: 55px;
+            text-align: left;
+        }
+
+        /* Badges */
+        .badge-container {
+            display: flex;
+            gap: 5px;
+            justify-content: flex-start;
+            margin-top: auto;
+        }
+
+        .badge {
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .badge-en { background-color: #3b4cca; color: white; }
+        .badge-jp { background-color: #b32430; color: white; }
+        .badge-pre { background-color: var(--pre-order-gold); color: #000; }
+
+        /* SECCIÓN DE CONTACTO */
+        .contact-section {
+            padding: 5rem 2rem;
+            max-width: 600px;
+            margin: 4rem auto 0 auto;
+            background: linear-gradient(145deg, #151a22, #0b0c10);
+            border-radius: 16px;
+            border: 1px solid #2d3748;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .contact-section h2 {
+            text-align: center;
+            color: #ffffff;
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+
+        .contact-section h2 span {
+            color: var(--zoroark-red);
+        }
+
+        .contact-section p {
+            text-align: center;
+            color: #959da5;
+            margin-bottom: 2.5rem;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input, .form-group textarea {
+            padding: 1rem;
+            background-color: #1f2833;
+            border: 1px solid #2d3748;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--zoroark-red);
+        }
+
+        .submit-btn {
+            background-color: var(--zoroark-red);
+            color: white;
+            border: none;
+            padding: 1rem;
+            font-size: 1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            background-color: #b32430;
+            transform: scale(1.02);
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            background-color: #050505;
+            color: #4a5568;
+            font-size: 0.9rem;
+            border-top: 1px solid #1a202c;
+            margin-top: 6rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Zoroar<span>kards</span></div>
+        <nav>
+            <a href="#">Inicio</a>
+            <a href="#catalogo-seccion">Catálogo</a>
+            <a href="#contacto-seccion">Contacto</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Catálogo de Productos Exclusivos</h1>
+        <p>Tu búnker definitivo de Pokémon TCG. Conseguí las últimas colecciones y asegura tus preventas antes que nadie.</p>
+    </section>
+
+    <!-- Sección del Catálogo -->
+    <section class="catalog" id="catalogo-seccion">
+        <div class="categories-nav">
+            <button class="category-btn active" onclick="filtrar('todos', this)">Todos</button>
+            <button class="category-btn" onclick="filtrar('30th', this)">30th Anniversary</button>
+            <button class="category-btn" onclick="filtrar('boxes', this)">Cajas & ETBs</button>
+            <button class="category-btn" onclick="filtrar('packs', this)">Sobres & Blisters</button>
+            <button class="category-btn" onclick="filtrar('decks', this)">Decks</button>
+        </div>
+
+        <div class="grid-cards" id="catalog-grid">
+            
+            <!-- 1 -->
+            <div class="product-box" data-cat="packs">
+                <img src="chaos.png" alt="Chaos Rising Pack">
+                <div class="product-info">
+                    <h3>Pokémon Booster Pack ME Chaos Rising</h3>
+                    <div class="badge-container">
+                        <span class="badge badge-en">Inglés</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2 -->
+            <div class="product-box" data-cat="packs">
+                <img src="perfect.png" alt="Perfect Order Pack">
+                <div class="product-info">
+                    <h3>Pokémon Booster Pack ME Perfect Order</h3>
+                    <div class="badge-container">
+                        <span class="badge badge-en">Inglés</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 -->
+            <div class="product-box" data-cat="packs">
+                <img src="pitch.png" alt="Pitch Black Pack">
+                <div class="product-info">
+                    <h3>Pokémon Booster Pack ME Pitch Black</h3>
+                    <div class="badge-container">
+                        <span class="badge badge-en">Inglés</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 -->
+            <div class="product-box" data-cat="packs">
+                <img src="hotair.png" alt="Hot Air Arena">
+                <div class="product-info">
+                    <h3>Pokémon Booster Pack Hot Air Arena</h3>
+                    <div class="badge-container">
+                        <span class="badge badge-jp">Japonés</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5 -->
+            <div class="product-box" data-cat="packs">
+                <img src="Pokémon Booster Pack Abyss Eye (Pitch Black).png" alt="Abyss Eye">
+                <div class="product-info">
+                    <h3>Pokémon Booster Pack Abyss Eye (Pitch Black)</h3>
+                    <div class="badge-container">
+                        <span class="badge badge-jp">Japonés</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6 -->
+            <div class="product-box" data-cat="30th">
+                <img src="partner2.png" alt="First Partner S2">
+                <div class="product-info">
+                    <h3>Pokémon [30th Anniversary] First Partner Illustration Box Series 2</h3>
+                    <div class="badge-container">
+                        <span class="badge badge-en">Inglés</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7 -->
+            <div class="product-box" data-cat="30th">
+                <img src="Pokémon Blister 3 Booster 30th Celebration.png" alt="30th Blister 3">
+                <div class="product-info">
+                    <h3>Pokémon Blister 3 Booster 30th Celebration</h3>
+                    <div class="badge-container">
+                        <span class="badge badge-en">Inglés</span>
+                        <span class="badge badge-pre">Preventa</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 8 -->
+            <div class="product-box" data-cat="30th">
+                <img src="Pokémon [30th Anniversary] First Partner Illustration Box Series 3.png" alt="First Partner S3">
+                <div class="product-info">
+                    <h3>Pokémon [30th Anniversary] First Partner Illustration Box Series 3</h3>
+                    <div class="badge-container">
+                        <span class="badge badge-en">Inglés</span>
+                        <span class="badge badge-pre">Preventa</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 9 -->
+            <div class="product-box" data-cat="packs">
+                <img src="Pokémon Blister 3 Booster ME Pitch Black.png" alt="Blister Pitch Black">
+                <div class="product-info">
+                    <h3>Pokémon Blister 3 Booster ME Pitch Black</h3>
+                    <div class="badge-container">
+                        <span class="badge badge-en">Inglés</span>
+                        <span class="badge badge-pre">Preventa</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 10 -->
+            <div class="product-box" data-cat="30th">
+                <img src="Pokémon Blister Tech Sticker Collection 30th Celebration.png" alt="Tech Sticker">
+                <div class="product-info">
+                    <h3>Pokémon Blister Tech Sticker Collection 30th Celebration</h3>
+                    <div class="badge-container">
+                        <span class="badge badge-pre">Preventa</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 11 -->
+            <div class="product-box" data-cat="packs">
+                <img src="Pokémon Booster Bundle ME Chaos Rising (6 Packs).png" alt="Bundle Chaos">
+                <div class="product-info">
+                    <h3>Pokémon Booster Bundle ME Chaos Rising (6 Packs)</h3>
+                    <div class="badge-container">
+                        <span class="badge badge-en">Inglés</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 12 -->
+            <div class="product-box" data-cat="30th">
+                <img src="Pokémon Box 30th Celebration Greninja Ex.png" alt="Box Greninja">
+                <div class="product-info">
+                    <h3>Pokémon Box 30th Celebration Greninja Ex</h3>
+                    <div class="badge-container">
+                        <span class="badge badge-en">Inglés</span>
+                        <span class="badge badge-pre">Preventa</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 13 -->
+            <div class="product-box" data-cat="30th">
+                <img src="Pokémon Box 30th Celebration Sylveon Ex.png" alt="Box Sylveon">
+                <div class="product-info">
+                    <h3>Pokémon Box 30th Celebration Sylveon Ex</h3>
+                    <div class="badge-container">
+                        <span class="badge badge-en">Inglés</span>
+                        <span class="badge badge-pre">Preventa</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 14 -->
+            <div class="product-box" data-cat="boxes">
+                <img src="Pokémon ETB Elite Trainer Box 30th Celebration (9 Packs).png" alt="ETB 30th">
+                <div class="product-info">
+                    <h3>Pokémon ETB Elite Trainer Box 30th Celebration (9 Packs)</h3>
+                    <div class="badge-container">
+                        <span class="badge badge-en">Inglés</span>
+                        <span class="badge badge-pre">Preventa</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 15 -->
+            <div class="product-box" data-cat="boxes">
+                <img src="Pokémon ETB Elite Trainer Box ME Chaos Rising (9 Packs).png" alt="ETB Chaos">
+                <div class="product-info">
+                    <h3>Pokémon ETB Elite Trainer Box ME Chaos Rising (9 Packs)</h3>
+                    <div class="badge-container">
+                        <span class="badge badge-en">Inglés</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 16 -->
+            <div class="product-box" data-cat="boxes">
+                <img src="Pokémon ETB Elite Trainer Box ME Pitch Black (9 Packs).png" alt="ETB Pitch">
+                <div class="product-info">
+                    <h3>Pokémon ETB Elite Trainer Box ME Pitch Black (9 Packs)</h3>
+                    <div class="badge-container">
+                        <span class="badge badge-en">Inglés</span>
+                        <span class="badge badge-pre">Preventa</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 17 -->
+            <div class="product-box" data-cat="boxes">
+                <img src="Pokémon ETB Elite Trainer Box ME Perfect Order (9 Packs).png" alt="ETB Perfect">
+                <div class="product-info">
+                    <h3>Pokémon ETB Elite Trainer Box ME Perfect Order (9 Packs)</h3>
+                    <div class="badge-container">
+                        <span class="badge badge-en">Inglés</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 18 -->
+            <div class="product-box" data-cat="decks">
+                <img src="Pokémon League Battle Deck Mega Lucario Ex.png" alt="Mega Lucario">
+                <div class="product-info">
+                    <h3>Pokémon League Battle Deck Mega Lucario Ex</h3>
+                    <div class="badge-container">
+                        <span class="badge badge-en">Inglés</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 19 -->
+            <div class="product-box" data-cat="boxes">
+                <img src="Pokémon Mini Tin S&V Prismatic Evolution (2 Packs + Coin Eevee Flareon).png" alt="Mini Tin">
+                <div class="product-info">
+                    <h3>Pokémon Mini Tin S&V Prismatic Evolution (2 Packs + Coin Eevee Flareon)</h3>
+                    <div class="badge-container">
+                        <span class="badge badge-en">Inglés</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 20 -->
+            <div class="product-box" data-cat="30th">
+                <img src="Pokémon PC Poster Collection 30th Celebration (3 Packs).png" alt="Poster Collection">
+                <div class="product-info">
+                    <h3>Pokémon PC Poster Collection 30th Celebration (3 Packs)</h3>
+                    <div class="badge-container">
+                        <span class="badge badge-en">Inglés</span>
+                        <span class="badge badge-pre">Preventa</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 21 -->
+            <div class="product-box" data-cat="boxes">
+                <img src="Pokémon Premium Collection ME Perfect Order Mega Zygarde ex (8 Packs).png" alt="Zygarde Premium">
+                <div class="product-info">
+                    <h3>Pokémon Premium Collection ME Perfect Order Mega Zygarde ex (8 Packs)</h3>
+                    <div class="badge-container">
+                        <span class="badge badge-en">Inglés</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 22 -->
+            <div class="product-box" data-cat="boxes">
+                <img src="Pokémon Premium Collection ME Chaos Rising Mega Greninja ex (8 Packs).png" alt="Greninja Premium">
+                <div class="product-info">
+                    <h3>Pokémon Premium Collection ME Chaos Rising Mega Greninja ex (8 Packs)</h3>
+                    <div class="badge-container">
+                        <span class="badge badge-en">Inglés</span>
+                        <span class="badge badge-pre">Preventa</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- NUEVA SECCIÓN DE CONTACTO -->
+    <section class="contact-section" id="contacto-seccion">
+        <h2>Contacto <span>Zoroarkards</span></h2>
+        <p>¿Querés reservar una preventa o consultar por stock? Mandanos un mensaje directo.</p>
+        
+        <div class="contact-form">
+            <div class="form-group">
+                <label for="nombre">Tu Nombre</label>
+                <input type="text" id="nombre" placeholder="Ej: Juan Pérez">
+            </div>
+            
+            <div class="form-group">
+                <label for="producto">Producto de interés</label>
+                <input type="text" id="producto" placeholder="Ej: ETB ME Chaos Rising">
+            </div>
+
+            <div class="form-group">
+                <label for="mensaje">Consulta</label>
+                <textarea id="mensaje" rows="4" placeholder="Escribí tu mensaje acá..."></textarea>
+            </div>
+
+            <button class="submit-btn" onclick="enviarMensaje()">Enviar por WhatsApp</button>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Zoroarkards. Proyecto fan sin fines comerciales.</p>
+    </footer>
+
+    <script>
+        function filtrar(categoria, boton) {
+            const botones = document.querySelectorAll('.category-btn');
+            botones.forEach(btn => btn.classList.remove('active'));
+            boton.classList.add('active');
+
+            const productos = document.querySelectorAll('.product-box');
+            productos.forEach(prod => {
+                if (categoria === 'todos') {
+                    prod.style.display = 'flex';
+                } else {
+                    if (prod.getAttribute('data-cat') === categoria) {
+                        prod.style.display = 'flex';
+                    } else {
+                        prod.style.display = 'none';
+                    }
+                }
+            });
+        }
+
+        // Lógica para procesar el formulario de contacto
+        function enviarMensaje() {
+            const nombre = document.getElementById('nombre').value;
+            const producto = document.getElementById('producto').value;
+            const mensaje = document.getElementById('mensaje').value;
+
+            if(nombre === "" || mensaje === "") {
+                alert("Por favor, completa al menos tu nombre y la consulta.");
+                return;
+            }
+
+            // Armamos el texto para WhatsApp
+            const textoWhatsApp = `¡Hola Zoroarkards! Mi nombre es ${nombre}. Estoy interesado en: ${producto}. Mi consulta es: ${mensaje}`;
+            
+            // Reemplaza este número (5491123456789) por tu número real con código de país sin el "+"
+            const miNumeroTelefono = "543795041900"; 
+            
+            // Generamos el enlace oficial de WhatsApp
+            const urlWhatsApp = `https://wa.me/${miNumeroTelefono}?text=${encodeURIComponent(textoWhatsApp)}`;
+            
+            // Abre una nueva pestaña hacia WhatsApp
+            window.open(urlWhatsApp, '_blank');
+        }
+
+        window.onload = function() {
+            const productos = document.querySelectorAll('.product-box');
+            productos.forEach(prod => prod.style.display = 'flex');
+        };
+    </script>
+
+</body>
+</html>
